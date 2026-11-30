@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/Aleksandergreg/go-cli-tool/compare/v0.16.1...v0.17.0) (2026-11-30)
+
+
+### Features
+
+* Implemented **Checkout Routing**, the second Kubernetes world, … ([#68](https://github.com/Aleksandergreg/go-cli-tool/issues/68)) ([29cc343](https://github.com/Aleksandergreg/go-cli-tool/commit/29cc343804e25f6cfe160dda73debdb0dd312ced))
+
 ## [0.16.1](https://github.com/Aleksandergreg/go-cli-tool/compare/v0.16.0...v0.16.1) (2026-11-28)
 
 
