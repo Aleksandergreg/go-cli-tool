@@ -1,0 +1,26 @@
+{
+  "id": "k8s-empty-service",
+  "number": 47,
+  "track": "kubernetes",
+  "environment": "kind",
+  "title": "Boss Battle: The Empty Service",
+  "campaign": "Checkout Routing",
+  "difficulty": "intermediate",
+  "story": "The release replaced both checkout API Pods. The new Pods are ready, but the checkout Service still looks for the previous release and has no backends.",
+  "objective": "Repair the checkout Service selector so both new API Pods become ready backends and the receipt worker stays out of the route.",
+  "suggested_commands": ["kubectl"],
+  "hints": [
+    "Compare the Service selector with the app labels on the running Pods.",
+    "Use kubectl get services and kubectl get pods to identify the API release shared by both Pods.",
+    "Run kubectl set selector service/checkout app=checkout-v2. Check again with kubectl get services while Kubernetes updates its endpoints."
+  ],
+  "explanation": "Changing the app selector makes the EndpointSlice controller publish the matching ready Pods as Service backends. The worker has a different label, so it stays off this route.",
+  "kubernetes": [
+    {"kind": "Pod", "name": "api-blue", "app": "checkout-v2", "log": "checkout API v2 online"},
+    {"kind": "Pod", "name": "api-green", "app": "checkout-v2", "log": "checkout API v2 online"},
+    {"kind": "Pod", "name": "receipt-worker", "app": "receipts", "log": "receipt queue online"}
+  ],
+  "service": {"name": "checkout", "app": "checkout-v1", "editable": true},
+  "validation": {"all": [{"type": "service_backends_ready", "value": "checkout-v2"}]},
+  "rewards": {"xp": 120, "hint_penalty": 10}
+}

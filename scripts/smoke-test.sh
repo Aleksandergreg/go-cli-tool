@@ -133,10 +133,13 @@ assert_contains "docker list" "${docker_list_output}" "Continue: opsquest play -
 assert_contains "docker list" "${docker_list_output}" "Jump: opsquest play --track docker --world N"
 
 kube_list_output="$(run_opsquest list --track kubernetes --ids)"
-assert_contains "Kubernetes map" "${kube_list_output}" "WORLD 1/1 · Checkout on Call"
+assert_contains "Kubernetes map" "${kube_list_output}" "WORLD 1/2 · Checkout on Call"
 assert_contains "Kubernetes map" "${kube_list_output}" "Stage 3/3 · #45"
 assert_contains "Kubernetes map" "${kube_list_output}" "k8s-lunch-rush"
-assert_contains "Kubernetes map" "${kube_list_output}" "0/3 missions complete"
+assert_contains "Kubernetes map" "${kube_list_output}" "WORLD 2/2 · Checkout Routing"
+assert_contains "Kubernetes map" "${kube_list_output}" "Stage 1/2 · #46"
+assert_contains "Kubernetes map" "${kube_list_output}" "Stage 2/2 · #47"
+assert_contains "Kubernetes map" "${kube_list_output}" "0/5 missions complete"
 assert_contains "Kubernetes map" "${kube_list_output}" "opsquest play --track kubernetes --world N"
 
 show_output="$(run_opsquest show 1)"
@@ -161,7 +164,7 @@ assert_contains "profile initialization" "${profile_output}" "Operator: Smoke Op
 
 doctor_output="$(run_opsquest doctor)"
 assert_no_ansi "doctor" "${doctor_output}"
-assert_contains "doctor" "${doctor_output}" "embedded catalog: 45 missions (26 Linux, 16 Docker, 3 Kubernetes)"
+assert_contains "doctor" "${doctor_output}" "embedded catalog: 47 missions (26 Linux, 16 Docker, 5 Kubernetes)"
 assert_contains "doctor" "${doctor_output}" "profile path: ${PROFILE_HOME}/profile.json"
 assert_contains "doctor" "${doctor_output}" "Linux labs: in-memory; no host shell or filesystem access"
 assert_contains "doctor" "${doctor_output}" "docker labs:"

@@ -18,9 +18,9 @@ The curriculum has three independent tracks:
 
 - **Linux:** 26 missions across five ordered worlds. Bare `opsquest play` follows this track.
 - **Docker:** 16 optional missions across three worlds: It Works on My Machine, Container Triage, then Network Plumbing. Docker readiness never blocks Linux play.
-- **Kubernetes:** 3 optional missions in Checkout on Call, covering label selectors, application logs, and Deployment scaling. See the [Kubernetes setup guide](kubernetes.md).
+- **Kubernetes:** 5 optional missions across Checkout on Call and Checkout Routing, covering Pod discovery, logs, Deployment scaling, and Service routing. See the [Kubernetes setup guide](kubernetes.md).
 
-Display numbers are global across all tracks: Docker World 1 occupies Missions 20–25, Linux World 4 resumes at Mission 26, Docker World 2 continues at Mission 30, Docker World 3 at Mission 35, Linux World 5 at Mission 40, and Kubernetes World 1 at Mission 43. World and stage positions are derived separately inside each track. Persisted completions use stable mission IDs rather than display numbers, so profiles created before this expansion remain compatible.
+Display numbers are global across all tracks: Docker World 1 occupies Missions 20–25, Linux World 4 resumes at Mission 26, Docker World 2 continues at Mission 30, Docker World 3 at Mission 35, Linux World 5 at Mission 40, Kubernetes World 1 at Mission 43, and Kubernetes World 2 at Mission 46. World and stage positions are derived separately inside each track. Persisted completions use stable mission IDs rather than display numbers, so profiles created before this expansion remain compatible.
 
 The [learning philosophy](../game/learning-philosophy.md) explains the incident
 loop and feedback model. [Mission authoring](../technical/mission-authoring.md)
@@ -92,6 +92,8 @@ The “tools” column records suggested commands, not a mandatory solution. Out
 | 43 | Kubernetes W1.1 | Beginner | Identify checkout Pods by label | `kubectl` | Output includes both checkout Pods and excludes inventory |
 | 44 | Kubernetes W1.2 | Beginner | Explain why receipts have stopped | `kubectl` | Worker diagnostic in output |
 | 45 | Kubernetes W1.3 | Intermediate | Scale the worker for the lunch rush | `kubectl` | Worker has three ready replicas and API has one |
+| 46 | Kubernetes W2.1 | Intermediate | Identify the Pods selected by checkout | `kubectl` | Listing includes both API Pods and excludes the receipt worker |
+| 47 | Kubernetes W2.2 | Intermediate | Restore the empty checkout Service | `kubectl` | Live selector matches the new release and EndpointSlices publish exactly its two ready API Pods |
 
 ## World progression
 

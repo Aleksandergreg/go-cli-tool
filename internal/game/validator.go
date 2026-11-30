@@ -101,6 +101,8 @@ func describeCondition(condition mission.Condition) string {
 		return fmt.Sprintf("Process %d is still running", condition.PID)
 	case mission.ConditionEnvironmentEquals:
 		return fmt.Sprintf("Environment contains %s", condition.Value)
+	case mission.ConditionServiceBackendsReady:
+		return fmt.Sprintf("Service selects app=%s and publishes all matching Pods as ready backends", condition.Value)
 	case mission.ConditionDeploymentReady:
 		return fmt.Sprintf("Deployment %s has %d ready replicas", condition.Value, *condition.Count)
 	case mission.ConditionDockerContainerRunning:

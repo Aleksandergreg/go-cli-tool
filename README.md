@@ -31,7 +31,7 @@ OpsQuest validates the result, not a prescribed command. Equivalent supported so
 
 - 26 Linux missions across five ordered learning worlds
 - 16 optional, disposable Docker missions across three worlds: It Works on My Machine, Container Triage, and Network Plumbing
-- 3 optional Kubernetes missions in Checkout on Call, using a disposable local kind cluster
+- 5 optional Kubernetes missions across Checkout on Call and Checkout Routing, using a disposable local kind cluster
 - An isolated in-memory filesystem, environment, process table, and archives
 - Quote-aware globs and variables, pipelines, redirection, `;`/`&&`/`||` command lists, and command history
 - A compact virtual `vi` and bounded virtual shell scripts
@@ -94,10 +94,12 @@ removes them on demand. See
 Docker Engine, and OrbStack setup, plus the teaching subset and isolation
 boundary.
 
-## Optional Kubernetes world
+## Optional Kubernetes worlds
 
 In **Checkout on Call**, identify the checkout Pods, diagnose a paused worker
-from its logs, and scale its Deployment to three ready replicas. Install kind
+from its logs, and scale its Deployment to three ready replicas. In
+**Checkout Routing**, identify the Pods behind a Service and repair a stale
+selector so Kubernetes publishes both API Pods as ready backends. Install kind
 and kubectl, start local Docker, and preload both pinned images. The
 [setup and command guide](docs/play/kubernetes.md) lists the exact pulls.
 
@@ -105,6 +107,7 @@ and kubectl, start local Docker, and preload both pinned images. The
 $ opsquest doctor
 $ opsquest map --track kubernetes
 $ opsquest play --track kubernetes --world 1
+$ opsquest play --track kubernetes --world 2
 ```
 
 ## Safety model

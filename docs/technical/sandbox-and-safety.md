@@ -180,7 +180,10 @@ non-root, drop all capabilities, and have CPU and memory limits.
 Player operations impersonate a namespace-scoped service account. The parser
 accepts Pod listings, named fixture logs, Deployment listings, and scaling
 declared Deployments to 1–3 replicas. The namespace Role limits scale access
-to those Deployment names. The browser receives the standard read-only attempt
+to those Deployment names. A routing mission can expose one ClusterIP Service
+by name. Only an editable fixture grants patch access to that Service. The
+parser accepts one app selector drawn from the mission. The observer lists
+EndpointSlices in the attempt namespace using the Service name label. The browser receives the standard read-only attempt
 projection. Cleanup locates the generated node and network by exact name and
 labels, then removes them by ID. A private ownership record enables recovery
 on the next Kubernetes attempt on the same host and Docker endpoint once the

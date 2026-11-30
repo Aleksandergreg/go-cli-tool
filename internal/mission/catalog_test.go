@@ -10,8 +10,8 @@ func TestEmbeddedCatalog(t *testing.T) {
 		t.Fatalf("LoadCatalog() error = %v", err)
 	}
 	items := catalog.All()
-	if len(items) != 45 {
-		t.Fatalf("len(All()) = %d, want 45", len(items))
+	if len(items) != 47 {
+		t.Fatalf("len(All()) = %d, want 47", len(items))
 	}
 	for index, item := range items {
 		if item.Number != index+1 {

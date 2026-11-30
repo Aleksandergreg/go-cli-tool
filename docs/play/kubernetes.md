@@ -1,12 +1,16 @@
 ---
-description: Prepare a disposable local Kubernetes cluster and play Checkout on Call.
+description: Prepare a disposable local Kubernetes cluster and play Checkout on Call and Checkout Routing.
 audience: players and contributors
 status: current
 ---
 
-# Checkout on Call
+# Kubernetes labs
 
-Three incidents teach Pod discovery, application logs, and Deployment scaling.
+**Checkout on Call** (missions 43–45) teaches Pod discovery, application logs,
+and Deployment scaling. **Checkout Routing** (missions 46–47) starts with the
+Pods behind a Service. In the boss mission, a release has left the Service
+with an obsolete selector. Compare its selector with the Pods’ app labels and
+restore both API Pods as ready backends.
 Each mission starts in a fresh single-node kind cluster with its own checkout
 namespace. Allow about a minute to prepare a stage or restart it.
 
@@ -24,18 +28,25 @@ opsquest play --track kubernetes --world 1
 ```
 
 The node image comes from the [kind v0.33.0 release](https://github.com/kubernetes-sigs/kind/releases/tag/v0.33.0).
-Use `opsquest map --track kubernetes --ids` to see all three stages, or
-`opsquest play --once 45` to jump to the scaling challenge.
+Use `opsquest map --track kubernetes --ids` to see all five stages. Start Checkout Routing
+with `opsquest play --track kubernetes --world 2` or jump to its boss with
+`opsquest play --once 47`.
 
 ## Commands in the lab
 
 | Command | Result |
 | --- | --- |
-| `kubectl get pods` | List Pod names and phases in the lab namespace |
+| `kubectl get pods` | List Pod names and phases. Routing missions also show each Pod’s app label. |
 | `kubectl get pods -l app=LABEL` | Select Pods with a fixture app label. The long flag is `--selector`. |
 | `kubectl logs POD` | Read the last ten lines of a named fixture Pod, up to 1 KiB |
 | `kubectl get deployments` | Compare desired and ready replica counts |
 | `kubectl scale deployment/NAME --replicas=N` | Set a fixture Deployment to one, two, or three replicas |
+| `kubectl get services` | In Checkout Routing, show the checkout Service and its current app selector |
+| `kubectl set selector service/checkout app=LABEL` | In the repair mission, set the selector to a declared app label |
+
+After a selector change, run `kubectl get services` to see the current selector
+and check progress again. The repair completes when the controller publishes
+exactly the expected ready Pods in the Service’s EndpointSlices.
 
 Use `help kubectl` to recall the syntax. After scaling, run
 `kubectl get deployments` again while the new Pods start. Completion checks
