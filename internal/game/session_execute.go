@@ -33,18 +33,28 @@ func (a *attempt) execute(line string) (step, error) {
 	if err != nil {
 		return step{}, err
 	}
-	outcomes, err := evaluateOutcomes(a.ctx, a.Mission.Validation, a.environment.Environment, result.Output)
+	next, err := a.checkCompletion(unlocked)
+	if err != nil || next.done {
+		return next, err
+	}
+	printAchievements(a.Out, unlocked, a.Style)
+	if !a.Companion {
+		message := fmt.Sprintf("Progress — %d/%d outcome checks satisfied. Type status to see what remains.", satisfiedOutcomeCount(a.outcomes), len(a.outcomes))
+		fmt.Fprintln(a.Out, a.Style.Accent(message))
+	}
+	return step{}, nil
+}
+
+// A status check can observe a controller's changes after the command that
+// requested them. Both entry points use the last lab output and fresh state.
+func (a *attempt) checkCompletion(unlocked []profile.Achievement) (step, error) {
+	outcomes, err := evaluateOutcomes(a.ctx, a.Mission.Validation, a.environment.Environment, a.lastOutput)
 	if err != nil {
 		return step{}, fmt.Errorf("validate mission: %w", err)
 	}
 	a.outcomes = outcomes
 	a.report(AttemptProgress, AttemptStateActive, unlocked)
 	if !allOutcomesSatisfied(outcomes) {
-		printAchievements(a.Out, unlocked, a.Style)
-		if !a.Companion {
-			message := fmt.Sprintf("Progress — %d/%d outcome checks satisfied. Type status to see what remains.", satisfiedOutcomeCount(outcomes), len(outcomes))
-			fmt.Fprintln(a.Out, a.Style.Accent(message))
-		}
 		return step{}, nil
 	}
 	completed, err := a.complete(unlocked)

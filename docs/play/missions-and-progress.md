@@ -24,7 +24,7 @@ Inside a mission:
 | Control | Purpose |
 | --- | --- |
 | `objective` | Repeat the objective and suggested tool names |
-| `status` | Show satisfied and missing observable outcomes |
+| `status` | Recheck the objectives. Show what remains or complete the mission when all checks pass. |
 | `hint` | Reveal the next progressive hint and reduce available XP |
 | `restart` | Rebuild the disposable environment from its original setup |
 | `help` | List teaching-shell commands |
