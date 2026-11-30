@@ -104,7 +104,9 @@ In **Checkout on Call**, identify the checkout Pods, diagnose a paused worker
 from its logs, and scale its Deployment to three ready replicas. In
 **Checkout Routing**, identify the Pods behind a Service and repair a stale
 selector so Kubernetes publishes both API Pods as ready backends. Install kind
-and kubectl, start local Docker, and preload both pinned images. The
+and kubectl, start local Docker, and preload both pinned images. If a rollout
+is still pending after your change, type `status` to recheck it and finish the
+mission when the objectives are satisfied. The
 [setup and command guide](docs/play/kubernetes.md) lists the exact pulls.
 
 ```console

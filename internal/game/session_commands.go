@@ -46,19 +46,17 @@ func (a *attempt) showObjective() {
 	fmt.Fprintf(a.Out, "%s\n%s\n\n%s\n", a.Style.Section("OBJECTIVE"), a.Mission.Objective, a.Style.CommandGuide(a.Mission.SuggestedCommands))
 }
 
-func (a *attempt) refreshStatus() error {
-	outcomes, err := evaluateOutcomes(a.ctx, a.Mission.Validation, a.environment.Environment, a.lastOutput)
-	if err != nil {
-		return fmt.Errorf("check mission status: %w", err)
+func (a *attempt) refreshStatus() (step, error) {
+	next, err := a.checkCompletion(nil)
+	if err != nil || next.done {
+		return next, err
 	}
-	a.outcomes = outcomes
-	a.report(AttemptProgress, AttemptStateActive, nil)
 	if a.Companion {
 		fmt.Fprintln(a.Out, a.Style.Accent("Mission status refreshed in the web companion."))
 	} else {
-		printOutcomeStatus(a.Out, outcomes, a.Style)
+		printOutcomeStatus(a.Out, a.outcomes, a.Style)
 	}
-	return nil
+	return step{}, nil
 }
 
 // restart replaces the environment with a fresh one. Hints and command

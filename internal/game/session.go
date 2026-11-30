@@ -198,7 +198,7 @@ func (a *attempt) handle(line string) (step, error) {
 		a.showObjective()
 		return step{}, nil
 	case "status":
-		return step{}, a.refreshStatus()
+		return a.refreshStatus()
 	case "restart":
 		return step{}, a.restart()
 	case "?", "guide":

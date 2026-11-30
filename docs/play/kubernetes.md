@@ -44,12 +44,13 @@ with `opsquest play --track kubernetes --world 2` or jump to its boss with
 | `kubectl get services` | In Checkout Routing, show the checkout Service and its current app selector |
 | `kubectl set selector service/checkout app=LABEL` | In the repair mission, set the selector to a declared app label |
 
-After a selector change, run `kubectl get services` to see the current selector
-and check progress again. The repair completes when the controller publishes
+After a selector change, run `kubectl get services` to inspect the selector.
+If endpoints are still updating, type `status` to recheck readiness. The repair completes when the controller publishes
 exactly the expected ready Pods in the Service’s EndpointSlices.
 
 Use `help kubectl` to recall the syntax. After scaling, run
-`kubectl get deployments` again while the new Pods start. Completion checks
+`kubectl get deployments` to inspect replica counts. You can also type
+`status` to finish the mission once the rollout is ready. Completion checks
 read the current generation, desired count, and updated and ready replicas.
 
 Quitting or restarting closes the cluster. If OpsQuest is forcibly killed,

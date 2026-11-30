@@ -32,7 +32,7 @@ Keep the terminal and browser visible together:
 - Enter lab commands, mission navigation, and controls in the terminal.
 - Read the incident, objective, suggested tools, and outcome checklist in the browser.
 - Type `hint` in the terminal to reveal the next hint in the browser. The usual XP penalty and persisted hint progress still apply.
-- Type `status` to force a fresh outcome observation. Successful lab commands also refresh progress automatically.
+- Type `status` in the terminal to recheck the objectives. If all checks pass, the game completes the mission and the browser shows the result. Successful lab commands also refresh progress automatically.
 - Type `restart` to rebuild the disposable environment and reset its outcome checks.
 
 In companion mode the terminal intentionally omits the mission narrative,
