@@ -18,6 +18,11 @@ func (a *App) runReset(args []string) error {
 	if flags.NArg() > 0 {
 		return fmt.Errorf("reset does not accept positional arguments")
 	}
+	lock, err := a.store.LockWriter()
+	if err != nil {
+		return err
+	}
+	defer lock.Close()
 	if !*yes {
 		fmt.Fprint(a.out, "Reset all OpsQuest progress? [y/N] ")
 		reader := bufio.NewReader(terminal.NewContextReader(a.ctx, a.in))

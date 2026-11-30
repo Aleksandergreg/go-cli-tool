@@ -19,14 +19,23 @@ func (a *App) runProfile(args []string) error {
 		return fmt.Errorf("profile does not accept positional arguments")
 	}
 	nameProvided := flagProvided(flags, "name")
-	player, err := a.loadPlayer()
-	if err != nil {
-		return err
-	}
+	load := a.store.Load
 	if nameProvided {
 		if err := profile.ValidateName(*name); err != nil {
 			return err
 		}
+		lock, err := a.store.LockWriter()
+		if err != nil {
+			return err
+		}
+		defer lock.Close()
+		load = a.loadPlayerForWrite
+	}
+	player, err := load()
+	if err != nil {
+		return err
+	}
+	if nameProvided {
 		player.Name = strings.TrimSpace(*name)
 		if err := a.store.Save(player); err != nil {
 			return err
@@ -100,7 +109,7 @@ func (a *App) runCommands(args []string) error {
 	if flags.NArg() > 0 {
 		return fmt.Errorf("commands does not accept positional arguments")
 	}
-	player, err := a.loadPlayer()
+	player, err := a.store.Load()
 	if err != nil {
 		return err
 	}
@@ -125,7 +134,7 @@ func (a *App) runAchievements(args []string) error {
 	if flags.NArg() > 0 {
 		return fmt.Errorf("achievements does not accept positional arguments")
 	}
-	player, err := a.loadPlayer()
+	player, err := a.store.Load()
 	if err != nil {
 		return err
 	}

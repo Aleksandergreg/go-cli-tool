@@ -90,6 +90,12 @@ hint progress, onboarding state, and achievements. Virtual files, directories,
 processes, archives, environment variables, command history, and working
 directory belong only to one attempt.
 
+One session at a time can play, rename, or reset a given profile. If OpsQuest
+reports that your profile is in use, finish the other command and retry.
+You can still inspect saved progress with `profile`, `map`, or `show` while
+playing. To play independently in two terminals, give each a different
+`OPSQUEST_HOME` directory. After a crash you can restart immediately.
+
 Completions use stable mission IDs rather than display positions. The mission
 map can therefore grow without invalidating existing completions, provided
 those IDs remain compatible.

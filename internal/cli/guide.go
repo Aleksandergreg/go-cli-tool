@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/aleksandergregersen/opsquest/internal/profile"
@@ -10,7 +11,25 @@ func (a *App) runGuide(args []string) error {
 	if help, err := a.parseNoArgs("guide", args); help || err != nil {
 		return err
 	}
-	player, err := a.loadPlayer()
+	player, err := a.store.Load()
+	if err != nil {
+		return err
+	}
+	if player.Onboarded {
+		a.printGuide()
+		return nil
+	}
+	lock, err := a.store.LockWriter()
+	if errors.Is(err, profile.ErrInUse) {
+		// The guide remains available during play. Only the writer records onboarding.
+		a.printGuide()
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer lock.Close()
+	player, err = a.loadPlayerForWrite()
 	if err != nil {
 		return err
 	}

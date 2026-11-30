@@ -34,7 +34,20 @@ Display names accept up to 40 printable Unicode characters. New invalid values a
 
 Saving validates the live profile, clones map-backed state, normalizes compatibility fields, and writes indented JSON to an owner-only temporary file in the destination directory. The file is synced, closed, and atomically renamed over `profile.json`.
 
-Reset removes only that profile path. Player commands inside a mission cannot address it.
+Play, rename, reset, and first-time guide recording use an exclusive OS lock
+on the adjacent `profile.json.lock`. Play holds it from before the profile
+load through the final save and lab cleanup. Each writer opens the same
+sidecar across profile replacements and resets. Keep this file in place.
+The OS releases the lock when the handle closes or the process exits.
+
+Readers can inspect the last saved snapshot during play. Derived achievements
+missing in older saves are backfilled the next time a writer loads the
+profile. The guide remains available when another command holds the lock.
+The profile format is compatible with older releases. Close older OpsQuest
+processes before sharing a profile with this build because older executables
+do not participate in locking.
+
+Reset removes only the profile JSON. Player commands inside a mission cannot address it.
 
 ## Version behavior
 

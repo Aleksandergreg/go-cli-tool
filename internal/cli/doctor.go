@@ -22,7 +22,7 @@ func (a *App) runDoctor(args []string) error {
 	fmt.Fprintf(a.out, "  %s embedded catalog: %d missions (%d Linux, %d Docker, %d Kubernetes)\n", check, len(a.catalog.All()), len(a.catalog.InTrack(mission.TrackLinux)), len(a.catalog.InTrack(mission.TrackDocker)), len(a.catalog.InTrack(mission.TrackKubernetes)))
 	// A broken profile is reported like any other failed check so the
 	// remaining diagnostics still run.
-	player, profileErr := a.loadPlayer()
+	player, profileErr := a.store.Load()
 	if profileErr != nil {
 		fmt.Fprintf(a.out, "  %s profile: %v\n", a.style.Failure("✗"), profileErr)
 	} else {

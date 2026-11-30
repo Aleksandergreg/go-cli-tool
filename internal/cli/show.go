@@ -16,7 +16,7 @@ func (a *App) runShow(args []string) error {
 	if len(positionals) > 1 {
 		return fmt.Errorf("usage: opsquest show [MISSION]")
 	}
-	player, err := a.loadPlayer()
+	player, err := a.store.Load()
 	if err != nil {
 		return err
 	}
