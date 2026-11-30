@@ -90,7 +90,8 @@ func New(config Config) *App {
 	}
 }
 
-func (a *App) loadPlayer() (profile.Profile, error) {
+// loadPlayerForWrite backfills derived achievements while the caller owns the writer lock.
+func (a *App) loadPlayerForWrite() (profile.Profile, error) {
 	player, err := a.store.Load()
 	if err != nil {
 		return profile.Profile{}, err

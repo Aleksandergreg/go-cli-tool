@@ -23,5 +23,6 @@ This archive stays in the repository and is intentionally excluded from the Zens
 | [15](iterations/iteration-15.md) | Behavior-preserving non-Docker codebase simplification |
 | [16](iterations/iteration-16.md) | Beginner Linux and Docker mission expansion |
 | [17](iterations/iteration-17.md) | First Kubernetes world and disposable kind lab lifecycle |
+| [18](iterations/iteration-18.md) | Concurrent CLI sessions and durable profile progress |
 
 New reports use the supplied iteration template and a zero-padded `iteration-NN.md` filename.

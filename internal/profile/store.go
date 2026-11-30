@@ -44,7 +44,7 @@ func NewStore(path, playerName string) Store {
 func (s Store) Path() string { return s.path }
 
 func (s Store) Load() (Profile, error) {
-	data, err := os.ReadFile(s.path)
+	data, err := readProfile(s.path)
 	if errors.Is(err, os.ErrNotExist) {
 		return New(s.name()), nil
 	}
@@ -107,7 +107,14 @@ func (s Store) Save(player Profile) error {
 	if err := temporary.Close(); err != nil {
 		return fmt.Errorf("close profile: %w", err)
 	}
-	if err := os.Rename(temporaryName, s.path); err != nil {
+	// Root.Rename uses Windows' POSIX replacement semantics where available,
+	// allowing existing readers to finish with their original snapshot.
+	root, err := os.OpenRoot(directory)
+	if err != nil {
+		return fmt.Errorf("open profile directory: %w", err)
+	}
+	defer root.Close()
+	if err := root.Rename(filepath.Base(temporaryName), filepath.Base(s.path)); err != nil {
 		return fmt.Errorf("replace profile: %w", err)
 	}
 	removeTemporary = false
@@ -115,7 +122,11 @@ func (s Store) Save(player Profile) error {
 }
 
 func (s Store) Reset() (bool, error) {
-	err := os.Remove(s.path)
+	root, err := os.OpenRoot(filepath.Dir(s.path))
+	if err == nil {
+		defer root.Close()
+		err = root.Remove(filepath.Base(s.path))
+	}
 	if errors.Is(err, os.ErrNotExist) {
 		return false, nil
 	}

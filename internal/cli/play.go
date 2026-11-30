@@ -41,7 +41,12 @@ func (a *App) runPlay(args []string) (returnErr error) {
 	if help || err != nil {
 		return err
 	}
-	player, err := a.loadPlayer()
+	lock, err := a.store.LockWriter()
+	if err != nil {
+		return err
+	}
+	defer lock.Close()
+	player, err := a.loadPlayerForWrite()
 	if err != nil {
 		return err
 	}

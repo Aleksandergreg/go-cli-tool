@@ -11,7 +11,7 @@ import (
 )
 
 func (a *App) runList(args []string) error {
-	player, err := a.loadPlayer()
+	player, err := a.store.Load()
 	if err != nil {
 		return err
 	}

@@ -76,6 +76,10 @@ The complete player guide covers [installation and first play](docs/play/quick-s
 [missions and progress](docs/play/missions-and-progress.md), and
 [controls and commands](docs/play/controls-and-commands.md).
 
+One OpsQuest session can update a profile at a time. During play, use a second
+terminal to inspect saved progress with `opsquest profile` or `opsquest map`.
+Set `OPSQUEST_HOME` to a separate directory for an independent session.
+
 ## Optional Docker Foundations
 
 Linux gameplay never requires a container engine. Docker Foundations works with Docker Engine, Docker Desktop, or OrbStack through the Docker CLI. Start your chosen engine and explicitly fetch the pinned fixture:
