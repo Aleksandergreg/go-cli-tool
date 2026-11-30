@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.18.0](https://github.com/Aleksandergreg/go-cli-tool/compare/v0.17.0...v0.18.0) (2026-11-30)
+
+
+### Features
+
+* ([#72](https://github.com/Aleksandergreg/go-cli-tool/issues/72)) ([541a411](https://github.com/Aleksandergreg/go-cli-tool/commit/541a41167122269cb9968be7d0a8f291444b003f))
+
+
+### Bug Fixes
+
+* Implemented one writer per profile. While a session is active, a… ([#70](https://github.com/Aleksandergreg/go-cli-tool/issues/70)) ([bdf1a0e](https://github.com/Aleksandergreg/go-cli-tool/commit/bdf1a0ed42742b13818306f3e0b53eeda5ef0c2d))
+
 ## [0.17.0](https://github.com/Aleksandergreg/go-cli-tool/compare/v0.16.1...v0.17.0) (2026-11-30)
 
 
