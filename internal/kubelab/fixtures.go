@@ -50,7 +50,7 @@ func fixture(w mission.Workload) object {
 	return obj
 }
 
-func permissions(deployments []string) []object {
+func permissions(deployments []string, service *mission.ServiceFixture) []object {
 	const api = "rbac.authorization.k8s.io"
 	rules := []object{
 		{"apiGroups": []string{""}, "resources": []string{"pods", "pods/log"}, "verbs": []string{"get", "list"}},
@@ -61,6 +61,16 @@ func permissions(deployments []string) []object {
 			"apiGroups": []string{"apps"}, "resources": []string{"deployments/scale"},
 			"verbs": []string{"get", "patch", "update"}, "resourceNames": deployments,
 		})
+	}
+	if service != nil {
+		verbs := []string{"get"}
+		if service.Editable {
+			verbs = append(verbs, "patch")
+		}
+		rules = append(rules,
+			object{"apiGroups": []string{""}, "resources": []string{"services"}, "verbs": verbs, "resourceNames": []string{service.Name}},
+			object{"apiGroups": []string{"discovery.k8s.io"}, "resources": []string{"endpointslices"}, "verbs": []string{"list"}},
+		)
 	}
 	metadata := object{"name": "operator"}
 	return []object{
@@ -89,7 +99,13 @@ func (e *environment) seed(ctx context.Context) error {
 			deployments = append(deployments, w.Name)
 		}
 	}
-	objects = append(objects, permissions(deployments)...)
+	if s := e.item.Service; s != nil {
+		objects = append(objects, object{
+			"apiVersion": "v1", "kind": "Service", "metadata": object{"name": s.Name},
+			"spec": object{"type": "ClusterIP", "selector": object{"app": s.App}, "ports": []object{{"port": 80, "targetPort": 8080}}},
+		})
+	}
+	objects = append(objects, permissions(deployments, e.item.Service)...)
 	data, err := json.Marshal(object{"apiVersion": "v1", "kind": "List", "items": objects})
 	if err != nil {
 		return err

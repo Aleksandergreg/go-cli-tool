@@ -71,25 +71,66 @@ func TestKindLifecycle(t *testing.T) {
 					t.Fatalf("initial worker %v %v", ok, err)
 				}
 				command("kubectl scale deployment/checkout-worker --replicas=3")
-				deadline := time.Now().Add(time.Minute)
-				for {
-					ok, err := env.Observe(ctx, worker)
-					if err != nil {
-						t.Fatal(err)
-					}
-					if ok {
-						break
-					}
-					if time.Now().After(deadline) {
-						t.Fatal("rollout timed out")
-					}
-					time.Sleep(time.Second)
-				}
+				awaitOutcome(t, e, worker)
 				if ok, err := env.Observe(ctx, item.Validation.All[1]); err != nil || !ok {
 					t.Fatalf("API %v %v", ok, err)
 				}
+			case 46:
+				service := command("kubectl get services")
+				if !strings.Contains(service, "checkout-api") {
+					t.Fatalf("selector missing: %s", service)
+				}
+				out := command("kubectl get po --selector app=checkout-api")
+				if !strings.Contains(out, "api-blue") || !strings.Contains(out, "api-green") || strings.Contains(out, "receipt-worker") {
+					t.Fatalf("wrong backends: %s", out)
+				}
+				denyServicePatch(t, e, "checkout")
+			case 47:
+				denyServicePatch(t, e, "foreign")
+				initial := command("kubectl get services")
+				if !strings.Contains(initial, "checkout-v1") {
+					t.Fatalf("wrong initial selector: %s", initial)
+				}
+				endpoints, err := e.kube(ctx, "", true, "get", "endpointslices.discovery.k8s.io", "-l", "kubernetes.io/service-name=checkout", "-o", "jsonpath={.items[*].endpoints[*].targetRef.name}")
+				if err != nil || endpoints != "" {
+					t.Fatalf("initial backends %q: %v", endpoints, err)
+				}
+				command("kubectl set selector service/checkout app=receipts")
+				goal := item.Validation.All[0]
+				if ok, err := env.Observe(ctx, goal); err != nil || ok {
+					t.Fatalf("worker route: %v %v", ok, err)
+				}
+				command("kubectl set selector service/checkout app=checkout-v2")
+				awaitOutcome(t, e, goal)
+
 			}
 		})
+	}
+}
+
+func awaitOutcome(t *testing.T, e *environment, goal mission.Condition) {
+	t.Helper()
+	deadline := time.Now().Add(time.Minute)
+	for {
+		ok, err := e.Observe(context.Background(), goal)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if ok {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("timed out waiting for %s", goal.Type)
+		}
+		time.Sleep(time.Second)
+	}
+}
+
+func denyServicePatch(t *testing.T, e *environment, name string) {
+	t.Helper()
+	_, err := e.kube(context.Background(), "", true, "patch", "service/"+name, "--type=merge", "--dry-run=server", "-p", `{"spec":{"selector":{"app":"receipts"}}}`)
+	if err == nil || !strings.Contains(err.Error(), "Forbidden") {
+		t.Fatalf("expected patch denial for %s, got %v", name, err)
 	}
 }
 

@@ -1,6 +1,6 @@
 # OpsQuest agent guide
 
-OpsQuest is a Go 1.26 CLI game with 26 in-memory Linux missions and 16 optional Docker labs across three worlds. Linux player commands stay inside the teaching shell. Docker input is parsed into a deliberately small command subset that can affect only disposable, OpsQuest-labeled resources. The three optional Kubernetes missions run in one world using a fresh, local kind cluster per attempt. Player actions are namespace-scoped and accept only the teaching subset.
+OpsQuest is a Go 1.26 CLI game with 26 in-memory Linux missions and 16 optional Docker labs across three worlds. Linux player commands stay inside the teaching shell. Docker input is parsed into a deliberately small command subset that can affect only disposable, OpsQuest-labeled resources. The five optional Kubernetes missions run across two worlds using a fresh, local kind cluster per attempt. Player actions are namespace-scoped and accept only the teaching subset.
 
 ## Repository map
 

@@ -104,9 +104,9 @@ func validateLab(item Mission) error {
 		if item.StartDir != "" || item.Docker != nil || !setupEmpty(item.Setup) {
 			return fmt.Errorf("kind mission requires only Kubernetes fixtures")
 		}
-		return ValidateWorkloads(item.Kubernetes)
+		return item.ValidateKubernetesFixtures()
 	}
-	if item.Kubernetes != nil {
+	if item.Kubernetes != nil || item.Service != nil {
 		return fmt.Errorf("Kubernetes fixtures require a kind environment")
 	}
 	if item.EffectiveEnvironment() == EnvironmentSimulated {
@@ -142,6 +142,11 @@ func validateOutcomes(item Mission) error {
 		}
 		if condition.Type == ConditionDeploymentReady && !item.HasWorkload("Deployment", condition.Value) {
 			return fmt.Errorf("unknown deployment %q", condition.Value)
+		}
+		if condition.Type == ConditionServiceBackendsReady {
+			if _, err := item.ServiceBackendPods(condition.Value); err != nil {
+				return fmt.Errorf("validation condition %d: %w", index+1, err)
+			}
 		}
 		if err := validateConditionReferences(condition, item.Docker); err != nil {
 			return fmt.Errorf("validation condition %d: %w", index+1, err)

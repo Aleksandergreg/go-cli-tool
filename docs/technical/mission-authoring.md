@@ -128,3 +128,11 @@ Use output conditions for discovery and diagnostics. For a rollout, use
 replica count in `count` (1–3). Include a condition for each Deployment whose
 size matters to the incident. Run `make kubernetes-integration` to check the
 real controller and RBAC alongside the deterministic catalog tests.
+
+Routing missions may declare one optional `service` with a `name` and an
+initial `app` selector. The adapter creates a ClusterIP Service with a fixed
+port. The initial selector may refer to a previous release that matches zero
+Pods. Set `editable` to true to allow the player to change the selector.
+Use `service_backends_ready` with the target app label in `value`. Each
+matching fixture must be a named Pod. Completion checks the live selector
+and the exact set of ready, non-terminating Pod backends across EndpointSlices.

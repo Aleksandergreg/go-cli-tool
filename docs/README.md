@@ -32,7 +32,7 @@ The game describes an observable objective, gives you a disposable environment, 
 
 - 26 Linux missions across five ordered learning worlds
 - 16 optional Docker missions across three worlds
-- 3 optional Kubernetes missions in Checkout on Call
+- 5 optional Kubernetes missions across Checkout on Call and Checkout Routing
 - Outcome-based validation rather than one required command transcript
 - An in-memory filesystem, process table, environment, archives, editor, and shell scripts
 - Persistent XP, ranks, command practice, hints, completions, and achievements

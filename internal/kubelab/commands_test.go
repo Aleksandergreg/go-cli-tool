@@ -61,3 +61,32 @@ func TestDeploymentReadiness(t *testing.T) {
 		t.Fatal("wrong readiness verdict")
 	}
 }
+
+func TestServiceGrammar(t *testing.T) {
+	svc := &mission.ServiceFixture{Name: "checkout", App: "old"}
+	item := mission.Mission{Service: svc, Kubernetes: []mission.Workload{{Kind: "Pod", Name: "api", App: "new"}}}
+	set := "kubectl set selector service/checkout app=new"
+	if _, err := parse(set, item); err == nil {
+		t.Fatal("read-only Service accepted selector change")
+	}
+	if _, err := parse("kubectl get services", mission.Mission{}); err == nil {
+		t.Fatal("accepted undeclared Service")
+	}
+	svc.Editable = true
+	for line, want := range map[string]action{
+		"kubectl get svc":             {verb: "services", name: "checkout"},
+		"kubectl get pods -l app=old": {verb: "pods", app: "old"},
+		set:                           {verb: "selector", name: "checkout", app: "new"},
+		"kubectl set selector service/checkout app=old": {verb: "selector", name: "checkout", app: "old"},
+	} {
+		got, err := parse(line, item)
+		if err != nil || got != want {
+			t.Errorf("%s: %+v %v", line, got, err)
+		}
+	}
+	for _, line := range []string{"kubectl get services -A", "kubectl set selector service/other app=new", set + " -n kube-system", "kubectl set selector service/checkout app=unknown", "kubectl set selector service/checkout app=new,tier=api", "kubectl set selector service/checkout tier=new", "kubectl patch service/checkout"} {
+		if _, err := parse(line, item); err == nil {
+			t.Errorf("accepted %q", line)
+		}
+	}
+}

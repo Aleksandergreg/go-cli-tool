@@ -20,6 +20,7 @@ const (
 )
 
 var allowedConditionFields = map[ConditionType]conditionFields{
+	ConditionServiceBackendsReady:      conditionValue,
 	ConditionDeploymentReady:           conditionValue | conditionCount,
 	ConditionOutputEquals:              conditionValue,
 	ConditionOutputContains:            conditionValue,
@@ -108,6 +109,10 @@ func checkConditionFields(condition Condition, allowed conditionFields) error {
 // environment rules.
 func validateConditionValues(condition Condition, environment string) error {
 	switch condition.Type {
+	case ConditionServiceBackendsReady:
+		if environment != EnvironmentKubernetes || !validKubeName(condition.Value) {
+			return fmt.Errorf("service_backends_ready requires a kind environment and a fixture app label")
+		}
 	case ConditionDeploymentReady:
 		if environment != EnvironmentKubernetes || condition.Count == nil || *condition.Count < 1 || *condition.Count > MaxReplicas {
 			return fmt.Errorf("deployment_ready requires a kind environment and count from 1 to %d", MaxReplicas)

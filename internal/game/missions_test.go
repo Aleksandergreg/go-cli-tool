@@ -14,6 +14,8 @@ func TestEveryMissionHasAWorkingOutcome(t *testing.T) {
 		t.Fatal(err)
 	}
 	solutions := map[string][]string{
+		"k8s-checkout-traffic":  {"kubectl get services", "kubectl get pods -l app=checkout-api"},
+		"k8s-empty-service":     {"kubectl get services", "kubectl get pods", "kubectl set selector service/checkout app=checkout-v2"},
 		"k8s-checkout-census":   {"kubectl get pods -l app=checkout"},
 		"k8s-quiet-queue":       {"kubectl logs checkout-worker"},
 		"k8s-lunch-rush":        {"kubectl scale deployment/checkout-worker --replicas=3"},

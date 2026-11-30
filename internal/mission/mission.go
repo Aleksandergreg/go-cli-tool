@@ -28,6 +28,7 @@ const (
 type ConditionType string
 
 const (
+	ConditionServiceBackendsReady      ConditionType = "service_backends_ready"
 	ConditionDeploymentReady           ConditionType = "deployment_ready"
 	ConditionOutputEquals              ConditionType = "output_equals"
 	ConditionOutputContains            ConditionType = "output_contains"
@@ -58,24 +59,25 @@ const (
 // world the player receives; Validation describes the observable outcome that
 // completes the mission.
 type Mission struct {
-	ID                string       `json:"id"`
-	Number            int          `json:"number"`
-	Track             string       `json:"track,omitempty"`
-	Environment       string       `json:"environment,omitempty"`
-	Title             string       `json:"title"`
-	Campaign          string       `json:"campaign"`
-	Difficulty        string       `json:"difficulty"`
-	Story             string       `json:"story"`
-	Objective         string       `json:"objective"`
-	StartDir          string       `json:"start_dir"`
-	SuggestedCommands []string     `json:"suggested_commands"`
-	Hints             []string     `json:"hints"`
-	Explanation       string       `json:"explanation"`
-	Setup             Setup        `json:"setup"`
-	Kubernetes        []Workload   `json:"kubernetes,omitempty"`
-	Docker            *DockerSetup `json:"docker,omitempty"`
-	Validation        Validation   `json:"validation"`
-	Rewards           Rewards      `json:"rewards"`
+	ID                string          `json:"id"`
+	Number            int             `json:"number"`
+	Track             string          `json:"track,omitempty"`
+	Environment       string          `json:"environment,omitempty"`
+	Title             string          `json:"title"`
+	Campaign          string          `json:"campaign"`
+	Difficulty        string          `json:"difficulty"`
+	Story             string          `json:"story"`
+	Objective         string          `json:"objective"`
+	StartDir          string          `json:"start_dir"`
+	SuggestedCommands []string        `json:"suggested_commands"`
+	Hints             []string        `json:"hints"`
+	Explanation       string          `json:"explanation"`
+	Setup             Setup           `json:"setup"`
+	Kubernetes        []Workload      `json:"kubernetes,omitempty"`
+	Service           *ServiceFixture `json:"service,omitempty"`
+	Docker            *DockerSetup    `json:"docker,omitempty"`
+	Validation        Validation      `json:"validation"`
+	Rewards           Rewards         `json:"rewards"`
 }
 
 // EffectiveTrack preserves compatibility with missions written before tracks
@@ -102,6 +104,13 @@ type Workload struct {
 	Kind string `json:"kind"`
 	App  string `json:"app"`
 	Log  string `json:"log"`
+}
+
+// ServiceFixture declares one namespace-local ClusterIP Service with an app selector.
+type ServiceFixture struct {
+	Name     string `json:"name"`
+	App      string `json:"app"`
+	Editable bool   `json:"editable,omitempty"`
 }
 
 type Setup struct {

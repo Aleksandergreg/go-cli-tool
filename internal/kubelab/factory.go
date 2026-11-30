@@ -90,7 +90,7 @@ func (f Factory) Create(ctx context.Context, item mission.Mission) (game.Environ
 	if item.EffectiveEnvironment() != mission.EnvironmentKubernetes {
 		return nil, fmt.Errorf("Kubernetes factory does not support environment %q", item.EffectiveEnvironment())
 	}
-	if err := mission.ValidateWorkloads(item.Kubernetes); err != nil {
+	if err := item.ValidateKubernetesFixtures(); err != nil {
 		return nil, err
 	}
 	host, err := prerequisites(ctx)

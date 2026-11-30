@@ -1,0 +1,29 @@
+{
+  "id": "k8s-checkout-traffic",
+  "number": 46,
+  "track": "kubernetes",
+  "environment": "kind",
+  "title": "Who Gets Checkout Traffic?",
+  "campaign": "Checkout Routing",
+  "difficulty": "intermediate",
+  "story": "The handoff names the checkout Service. Both API Pods and a receipt worker are running in its namespace, but the handoff leaves out which Pods the Service selects.",
+  "objective": "List just the Pods selected by the checkout Service.",
+  "suggested_commands": ["kubectl"],
+  "hints": [
+    "A Service selects Pods by label. Running Pods can belong to different applications.",
+    "Use kubectl get services to find the app label in the Service selector.",
+    "List the matching Pods with kubectl get pods -l app=checkout-api."
+  ],
+  "explanation": "The checkout Service selects Pods with app=checkout-api. The receipt worker shares their namespace but has a different app label.",
+  "kubernetes": [
+    {"kind": "Pod", "name": "api-blue", "app": "checkout-api", "log": "checkout API online"},
+    {"kind": "Pod", "name": "api-green", "app": "checkout-api", "log": "checkout API online"},
+    {"kind": "Pod", "name": "receipt-worker", "app": "receipts", "log": "receipt queue online"}
+  ],
+  "service": {"name": "checkout", "app": "checkout-api"},
+  "validation": {"all": [
+    {"type": "output_contains_all", "values": ["api-blue", "api-green"]},
+    {"type": "output_not_contains", "value": "receipt-worker"}
+  ]},
+  "rewards": {"xp": 90, "hint_penalty": 10}
+}
